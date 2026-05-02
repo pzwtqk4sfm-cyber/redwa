@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مبادرة العيص</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Tajawal', sans-serif; }
+        .plant-popup { animation: bounce 1s infinite; }
+        @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+    </style>
+</head>
+<body style="background-color: #FDF8F0;">
+
+    <section class="w-full py-16 md:py-24" style="background-color: #E8DCC8;">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-3xl md:text-4xl font-bold mb-12" style="color: #2D4A2D;">كيف تشارك؟</h2>
+            
+            <div class="flex flex-col md:flex-row items-center justify-center gap-8 md:gap-20">
+                
+                <!-- Card 1 -->
+                <div onclick="window.open('رابط_نموذج_جوجل_هنا', '_blank')" class="flex flex-col items-center cursor-pointer group">
+                    <div class="w-32 h-32 rounded-full flex items-center justify-center mb-5 transition-transform group-hover:scale-110 shadow-lg" style="background: linear-gradient(135deg, #4A6741, #2D4A2D);">
+                        <span class="text-5xl">📖</span>
+                    </div>
+                    <h3 class="text-xl font-bold" style="color: #3E2723;">شاركونا قصة من تراث العيص</h3>
+                    <p class="text-sm" style="color: #4A6741;">Share a heritage story</p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="flex flex-col items-center group">
+                    <div class="w-32 h-32 rounded-full flex items-center justify-center mb-5 shadow-lg" style="background: linear-gradient(135deg, #4A6741, #2D4A2D);">
+                        <span class="text-5xl">💧</span>
+                    </div>
+                    <h3 class="text-xl font-bold" style="color: #3E2723;">ساهم في نشر الوعي بالماء</h3>
+                    <p class="text-sm" style="color: #4A6741;">Spread water awareness</p>
+                </div>
+
+                <!-- Card 3 (Plant Tree) -->
+                <div id="plant-btn" onclick="plantTree()" class="flex flex-col items-center cursor-pointer group relative">
+                    <div id="tree-icon" class="w-32 h-32 rounded-full flex items-center justify-center mb-5 transition-transform group-hover:scale-110 shadow-lg" style="background: linear-gradient(135deg, #4A6741, #2D4A2D);">
+                        <span class="text-5xl">🌳</span>
+                    </div>
+                    <h3 id="tree-title" class="text-xl font-bold" style="color: #3E2723;">أزرع شجرة رمزية باسمك</h3>
+                    <p id="tree-sub" class="text-sm" style="color: #4A6741;">Plant a symbolic tree</p>
+                    <div id="success-msg" class="hidden absolute -top-10 bg-green-600 text-white px-4 py-2 rounded-full text-sm plant-popup">🌳 تم الزراعة بنجاح!</div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <script>
+        function plantTree() {
+            const msg = document.getElementById('success-msg');
+            const icon = document.getElementById('tree-icon');
+            const title = document.getElementById('tree-title');
+            
+            msg.classList.remove('hidden');
+            icon.style.background = "linear-gradient(135deg, #66BB6A, #388E3C)";
+            icon.innerHTML = '<span class="text-5xl">✅</span>';
+            title.innerText = "تم الزراعة! 🌱";
+            
+            setTimeout(() => { msg.classList.add('hidden'); }, 3000);
+        }
+    </script>
+</body>
+</html>
